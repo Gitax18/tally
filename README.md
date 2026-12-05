@@ -266,8 +266,8 @@ In outline:
 > Set the dashboard's `API_URL` to the service's public custom domain, not its `herokuapp.com`
 > address. The snippet the dashboard shows you is built from it.
 
-The full walkthrough, including the CLI route, the Vercel function region, backups, upgrades,
-troubleshooting and hosting outside Heroku and Vercel, is in
+The full walkthrough, including the CLI route, the Vercel function region, continuous deployment
+from GitHub, backups, upgrades, troubleshooting and hosting outside Heroku and Vercel, is in
 **[docs/self-hosting.md](docs/self-hosting.md)**.
 
 ## Usage
