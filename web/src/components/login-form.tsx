@@ -9,7 +9,7 @@ import { Field, Input } from "@/components/ui/input";
 export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = React.useActionState<FormState, FormData>(login, {});
   return (
-    <Card>
+    <Card className="shadow-lift">
       <CardHeader>
         <CardTitle>Sign in</CardTitle>
         <CardDescription>Enter the admin password set on the tally server.</CardDescription>
@@ -28,7 +28,7 @@ export function LoginForm({ next }: { next: string }) {
               aria-invalid={state.error ? true : undefined}
             />
           </Field>
-          <Button type="submit" busy={pending}>
+          <Button type="submit" variant="accent" busy={pending}>
             Sign in
           </Button>
         </form>

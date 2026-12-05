@@ -13,17 +13,20 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "border border-transparent bg-foreground text-background hover:opacity-90",
-        accent: "border border-transparent bg-accent text-accent-foreground hover:bg-accent-hover",
+        primary:
+          "border border-transparent bg-foreground text-background shadow-[0_1px_2px_rgb(14_26_58/0.16)] hover:bg-[#1d2b52]",
+        accent:
+          "border border-transparent bg-accent text-accent-foreground shadow-[0_1px_2px_rgb(14_26_58/0.14),inset_0_1px_0_rgb(255_255_255/0.14)] hover:bg-accent-hover",
         secondary:
-          "border border-border bg-card text-card-foreground hover:border-border-strong hover:bg-surface-2",
-        danger: "border border-bad/60 bg-transparent text-bad hover:bg-bad/10",
+          "border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgb(14_26_58/0.05)] hover:border-border-strong hover:bg-surface-2",
+        danger: "border border-bad/50 bg-card text-bad hover:bg-bad/8",
         ghost:
-          "border border-transparent text-muted-foreground hover:bg-surface-2 hover:text-foreground",
+          "border border-transparent text-muted-foreground hover:bg-accent-soft hover:text-foreground",
       },
       size: {
         sm: "h-8 px-3",
         md: "h-10 px-4",
+        lg: "h-12 px-6 text-[15px]",
         icon: "size-8 px-0",
       },
     },

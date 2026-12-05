@@ -50,28 +50,39 @@ export function Overview({
               onClick={() => setMetric(m.key)}
               data-testid={`metric-${m.key}`}
               className={cn(
-                "border-border relative flex flex-col items-start gap-1 border-r border-b px-4 py-3.5 text-left transition-colors last:border-r-0 lg:border-b-0",
-                "hover:bg-surface-2 focus-visible:outline-accent focus-visible:-outline-offset-2 focus-visible:outline-2",
-                selected && "bg-surface-2",
+                "border-border relative flex flex-col items-start gap-1.5 border-r border-b px-5 py-4 text-left transition-colors last:border-r-0 lg:border-b-0",
+                "focus-visible:outline-accent focus-visible:-outline-offset-2 focus-visible:outline-2",
+                selected ? "bg-accent-soft/60" : "hover:bg-surface-2/70",
               )}
             >
               {selected ? (
-                <span className="bg-accent absolute inset-x-0 bottom-0 h-0.5" aria-hidden />
+                <span
+                  className="bg-accent absolute inset-x-4 bottom-0 h-[3px] rounded-t-full"
+                  aria-hidden
+                />
               ) : null}
-              <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+              <span
+                className={cn(
+                  "text-[13px] font-medium",
+                  selected ? "text-accent" : "text-muted-foreground",
+                )}
+              >
                 {m.label}
               </span>
-              <span className="flex items-baseline gap-2">
-                <span className="tabular text-xl font-semibold" data-testid={`value-${m.key}`}>
+              <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span
+                  className="tabular font-display text-2xl font-semibold tracking-[-0.025em]"
+                  data-testid={`value-${m.key}`}
+                >
                   {formatMetric(m.key, summary.current[m.key])}
                 </span>
                 {change ? (
                   <span
                     className={cn(
-                      "tabular text-xs font-semibold",
-                      change.tone === "good" && "text-ok",
-                      change.tone === "bad" && "text-bad",
-                      change.tone === "neutral" && "text-muted-foreground",
+                      "tabular rounded-full px-1.5 py-px text-xs font-semibold",
+                      change.tone === "good" && "text-ok bg-ok/10",
+                      change.tone === "bad" && "text-bad bg-bad/10",
+                      change.tone === "neutral" && "text-muted-foreground bg-surface-2",
                     )}
                     title="Compared with the previous period"
                   >
@@ -83,7 +94,7 @@ export function Overview({
           );
         })}
       </div>
-      <div className="h-72 px-2 pt-4 pb-2 sm:px-4">
+      <div className="h-80 px-2 pt-6 pb-3 sm:px-5">
         <Chart series={series} metric={metric} nowKey={nowKey} />
       </div>
     </Card>
@@ -121,6 +132,12 @@ function Chart({
   return (
     <ResponsiveContainer width="100%" height="100%">
       <ComposedChart data={data} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
+        <defs>
+          <linearGradient id="overview-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--chart-line)" stopOpacity={0.2} />
+            <stop offset="100%" stopColor="var(--chart-line)" stopOpacity={0.01} />
+          </linearGradient>
+        </defs>
         <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
         <XAxis
           dataKey="bucket"
@@ -139,7 +156,7 @@ function Chart({
           allowDecimals={metric === "views_per_visit"}
         />
         <Tooltip
-          cursor={{ stroke: "var(--border-strong)" }}
+          cursor={{ stroke: "var(--accent-tint)", strokeWidth: 1.5 }}
           content={(props) => (
             <ChartTooltip
               active={props.active}
@@ -164,10 +181,10 @@ function Chart({
           dataKey="current"
           type="monotone"
           stroke="var(--chart-line)"
-          strokeWidth={2}
-          fill="var(--chart-fill)"
+          strokeWidth={2.5}
+          fill="url(#overview-fill)"
           dot={false}
-          activeDot={{ r: 3.5, strokeWidth: 0, fill: "var(--chart-line)" }}
+          activeDot={{ r: 5, strokeWidth: 2.5, stroke: "var(--chart-line)", fill: "var(--card)" }}
           isAnimationActive={false}
           connectNulls={false}
         />
@@ -192,11 +209,11 @@ function ChartTooltip({
   const row = payload?.[0]?.payload as Row | undefined;
   if (!active || !row) return null;
   return (
-    <div className="bg-card border-border shadow-lift rounded-control border px-3 py-2 text-sm">
-      <p className="text-muted-foreground mb-1 text-xs font-medium">{label}</p>
+    <div className="bg-card border-border shadow-lift rounded-control min-w-48 border px-3.5 py-2.5 text-sm">
+      <p className="text-accent mb-1.5 text-xs font-semibold">{label}</p>
       <p className="flex items-center justify-between gap-6">
         <span className="flex items-center gap-2">
-          <span className="bg-accent size-2 rounded-full" aria-hidden />
+          <span className="bg-accent h-0.5 w-3 rounded-full" aria-hidden />
           {bucketLabel(row.bucket, interval, true)}
         </span>
         <span className="tabular font-semibold">
@@ -206,7 +223,7 @@ function ChartTooltip({
       {row.previousBucket !== null && row.previous !== null ? (
         <p className="text-muted-foreground flex items-center justify-between gap-6">
           <span className="flex items-center gap-2">
-            <span className="border-faint size-2 rounded-full border border-dashed" aria-hidden />
+            <span className="border-(--chart-previous) w-3 border-t-2 border-dashed" aria-hidden />
             {bucketLabel(row.previousBucket, interval, true)}
           </span>
           <span className="tabular">{formatMetric(metric, row.previous)}</span>

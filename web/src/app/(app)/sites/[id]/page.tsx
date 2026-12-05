@@ -100,17 +100,19 @@ export default async function SiteDashboard({ params, searchParams }: Props) {
   });
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <Link
         href="/sites"
-        className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-accent flex w-fit items-center gap-1 text-sm font-medium"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Sites
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 className="truncate text-xl font-semibold tracking-tight">{site.name}</h1>
+          <h1 className="font-display truncate text-3xl font-bold tracking-[-0.03em]">
+            {site.name}
+          </h1>
           <span className="text-muted-foreground text-sm">{site.domain}</span>
           <RealtimeCounter siteId={site.id} initial={realtime.visitors} />
         </div>
@@ -121,7 +123,7 @@ export default async function SiteDashboard({ params, searchParams }: Props) {
       </div>
       <FilterChips />
       <Overview summary={summary} series={series} nowKey={nowKey(site.timezone, series.interval)} />
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {PANELS.map((p) => (
           <Panel key={p.id} siteId={site.id} panel={p} data={byDim} />
         ))}
@@ -132,7 +134,7 @@ export default async function SiteDashboard({ params, searchParams }: Props) {
         <br />
         {/* The DB-IP Lite licence (CC BY 4.0) asks for this exact attribution. */}
         Countries:{" "}
-        <a href="https://db-ip.com" className="hover:text-muted-foreground underline">
+        <a href="https://db-ip.com" className="hover:text-accent underline underline-offset-2">
           IP Geolocation by DB-IP
         </a>
         .

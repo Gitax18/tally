@@ -71,10 +71,6 @@ test("a visit to a tracked page shows up on the dashboard", async ({ page, conte
   }
   await expect(pages).not.toContainText("token");
   await page.screenshot({ path: `${shots}/dashboard.png`, fullPage: true });
-  await page.emulateMedia({ colorScheme: "dark" });
-  await page.waitForTimeout(400); // buttons fade their colors over 200 ms
-  await page.screenshot({ path: `${shots}/dashboard-dark.png`, fullPage: true });
-  await page.emulateMedia({ colorScheme: "light" });
 
   // Clicking a row filters; the chip removes the filter again. Both live in the URL.
   await pages.getByRole("button", { name: "/spa/about", exact: true }).click();

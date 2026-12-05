@@ -21,7 +21,7 @@ export function Sparkline({ values, label }: { values: number[]; label: string }
       <polyline
         points={line}
         fill="none"
-        strokeWidth="1.75"
+        strokeWidth="2"
         strokeLinejoin="round"
         strokeLinecap="round"
         style={{ stroke: "var(--chart-line)" }}

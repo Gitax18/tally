@@ -2,10 +2,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase = [
-  "w-full rounded-control border border-border bg-card px-3 text-sm text-card-foreground",
+  "w-full rounded-control border border-border bg-card px-3 text-sm text-card-foreground shadow-[0_1px_2px_rgb(14_26_58/0.04)]",
   "placeholder:text-faint transition-[border-color,box-shadow] duration-200",
   "hover:border-border-strong",
-  "focus-visible:border-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/15",
+  "focus-visible:border-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/18",
   "aria-invalid:border-bad aria-invalid:focus-visible:ring-bad/15",
   "disabled:cursor-not-allowed disabled:opacity-50",
 ];

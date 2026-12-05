@@ -1,10 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, DM_Mono, Instrument_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
 // Downloaded at build time and served from this site (the CSP allows only font-src 'self').
-const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const sans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+// Headlines, page titles and the big numbers.
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 const mono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -19,17 +29,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfcfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#101719" },
-  ],
+  themeColor: "#f5f8fe",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Reading the headers renders every page per request, which the per-request CSP nonce needs.
   await headers();
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
