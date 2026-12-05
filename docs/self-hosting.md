@@ -205,12 +205,13 @@ with `heroku releases:retry`.
 
 ### Dashboard (Vercel)
 
-| Variable              |                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `API_URL`             | The service's public URL                                                                                                                           |
-| `API_SECRET`          | Same as the service's                                                                                                                              |
-| `SESSION_SECRET`      | 32 or more characters; signs the 30-day login cookie                                                                                               |
-| `TRUST_FORWARDED_FOR` | Only when hosting the dashboard outside Vercel behind a proxy: `true` makes the sign-in rate limit use the `X-Forwarded-For` / `X-Real-IP` address |
+| Variable              |                                                                                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_URL`             | The service's public URL                                                                                                                                                                                        |
+| `API_SECRET`          | Same as the service's                                                                                                                                                                                           |
+| `SESSION_SECRET`      | 32 or more characters; signs the 30-day login cookie                                                                                                                                                            |
+| `TRUST_FORWARDED_FOR` | Only when hosting the dashboard outside Vercel behind a proxy: `true` makes the sign-in rate limit use the `X-Forwarded-For` / `X-Real-IP` address                                                              |
+| `LANDING_PAGE`        | `true` shows a public page about tally at `/`, which search engines may index. Leave it unset to keep the dashboard private: `/` then goes straight to the sites list at `/sites`. Changing it needs a redeploy |
 
 ## Running it
 

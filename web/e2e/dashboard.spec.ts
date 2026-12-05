@@ -4,7 +4,7 @@ import { ADMIN_PASSWORD, API_PORT, EXAMPLES_PORT } from "../playwright.config";
 const shots = "test-results/screens";
 
 async function signIn(page: Page) {
-  await page.goto("/");
+  await page.goto("/sites");
   await expect(page).toHaveURL(/\/login/);
   await page.getByLabel("Password").fill("not the password");
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -91,13 +91,13 @@ test("a visit to a tracked page shows up on the dashboard", async ({ page, conte
   await expect(page.getByTestId("metric-pageviews")).toHaveAttribute("aria-selected", "true");
 
   // The sites list shows the visitor and the settings page deletes the site.
-  await page.goto("/");
+  await page.goto("/sites");
   await expect(page.getByRole("link", { name: new RegExp(name) })).toContainText("1");
   await page.screenshot({ path: `${shots}/sites.png`, fullPage: true });
   await page.goto(`/sites/${siteId}/settings`);
   await page.getByLabel(`Type ${name} to confirm`).fill(name);
   await page.getByRole("button", { name: "Delete site" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/sites$/);
   await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(0);
 });
 
@@ -107,4 +107,18 @@ test("pages and API routes need a session", async ({ request }) => {
   const page = await request.get("/sites/abcdefghij", { maxRedirects: 0 });
   expect(page.status()).toBe(307);
   expect(page.headers()["location"]).toContain("/login?next=%2Fsites%2Fabcdefghij");
+});
+
+test("the landing page is public and links to GitHub and the admin login", async ({ page }) => {
+  // playwright.config.ts starts the dashboard with LANDING_PAGE=true.
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Get tally on GitHub" }).first()).toHaveAttribute(
+    "href",
+    "https://github.com/Gitax18/tally",
+  );
+  await page.getByRole("link", { name: "Admin login" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByLabel("Password")).toBeVisible();
 });

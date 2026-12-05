@@ -13,7 +13,7 @@ export default async function NewSitePage() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4">
       <Link
-        href="/"
+        href="/sites"
         className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" aria-hidden />

@@ -4,14 +4,15 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 
 /**
  * Runs before every page and route handler:
- *   - anything but /login needs a valid session cookie; pages redirect to /login, and /api/*
- *     route handlers answer 401;
+ *   - anything but / and /login needs a valid session cookie; pages redirect to /login, and
+ *     /api/* route handlers answer 401;
  *   - every response gets a Content-Security-Policy with a fresh nonce.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
 
-  if (pathname !== "/login") {
+  // "/" is the public landing page (LANDING_PAGE=true) or a redirect to /sites.
+  if (pathname !== "/login" && pathname !== "/") {
     const secret = process.env.SESSION_SECRET ?? "";
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const ok = secret.length >= 32 && (await verifySessionToken(token, secret));
@@ -22,7 +23,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.search = "";
-      if (pathname !== "/") url.searchParams.set("next", pathname + search);
+      if (pathname !== "/sites") url.searchParams.set("next", pathname + search);
       return NextResponse.redirect(url);
     }
   }

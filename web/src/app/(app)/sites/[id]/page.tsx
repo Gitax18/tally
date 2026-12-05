@@ -102,7 +102,7 @@ export default async function SiteDashboard({ params, searchParams }: Props) {
   return (
     <div className="flex flex-col gap-5">
       <Link
-        href="/"
+        href="/sites"
         className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm"
       >
         <ArrowLeft className="size-4" aria-hidden />
