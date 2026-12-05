@@ -56,10 +56,14 @@ function Metric({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-muted-foreground text-xs">{label}</p>
-      <p className="tabular mt-1 flex items-baseline gap-1.5 text-xl font-semibold tracking-tight sm:text-2xl">
+      <p className="text-muted-foreground text-xs font-medium">{label}</p>
+      <p className="tabular font-display mt-1 flex flex-wrap items-baseline gap-x-1.5 text-[1.375rem] font-semibold tracking-[-0.03em] sm:text-[1.75rem]">
         {children}
-        {change ? <span className="text-ok text-xs font-semibold">{change}</span> : null}
+        {change ? (
+          <span className="text-ok bg-ok/10 rounded-full px-1.5 py-px font-sans text-[11px] font-semibold tracking-normal">
+            {change}
+          </span>
+        ) : null}
       </p>
     </div>
   );
@@ -79,7 +83,7 @@ export function Preview({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "bg-card border-border shadow-lift rounded-[1.125rem] border p-5 sm:p-6",
+        "bg-card border-border shadow-lift rounded-[1.5rem] border p-5 sm:p-7",
         styles.rise,
         className,
       )}
@@ -87,12 +91,12 @@ export function Preview({ className }: { className?: string }) {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="bg-accent-soft text-accent grid size-6 shrink-0 place-items-center rounded-md text-[11px] font-bold">
+          <span className="bg-accent-soft text-accent font-display grid size-7 shrink-0 place-items-center rounded-[0.5rem] text-xs font-bold">
             Y
           </span>
-          <span className="truncate text-sm font-semibold">your-site.com</span>
+          <span className="font-display truncate text-[15px] font-semibold">your-site.com</span>
         </div>
-        <span className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs">
+        <span className="bg-accent-soft text-accent flex shrink-0 items-center gap-2 rounded-full py-1 pr-2.5 pl-2 text-xs font-medium">
           <span className="relative flex size-2">
             <span className={cn("bg-accent absolute inset-0 rounded-full", styles.ping)} />
             <span className="bg-accent relative size-2 rounded-full" />
@@ -116,7 +120,7 @@ export function Preview({ className }: { className?: string }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-5 h-auto w-full overflow-visible">
         <defs>
           <linearGradient id="preview-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--chart-line)" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="var(--chart-line)" stopOpacity="0.24" />
             <stop offset="100%" stopColor="var(--chart-line)" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -137,7 +141,7 @@ export function Preview({ className }: { className?: string }) {
           pathLength={1}
           fill="none"
           stroke="var(--chart-line)"
-          strokeWidth="2.5"
+          strokeWidth="2.75"
           strokeLinecap="round"
           strokeLinejoin="round"
           className={styles.line}
@@ -159,7 +163,7 @@ export function Preview({ className }: { className?: string }) {
 
       <div className="border-border mt-5 grid gap-5 border-t pt-5 sm:grid-cols-[1.15fr_1fr] sm:gap-6">
         <div>
-          <p className="mb-3 text-xs font-semibold">How they found you</p>
+          <p className="font-display mb-3 text-sm font-semibold">How they found you</p>
           <ul className="flex flex-col gap-2.5">
             {SOURCES.map((s, i) => (
               <li key={s.name} className="text-[13px]">
@@ -167,7 +171,7 @@ export function Preview({ className }: { className?: string }) {
                   <span className="truncate">{s.name}</span>
                   <span className="tabular text-muted-foreground">{s.share}%</span>
                 </div>
-                <div className="bg-surface-2 mt-1 h-1.5 overflow-hidden rounded-full">
+                <div className="bg-accent-soft mt-1.5 h-2 overflow-hidden rounded-full">
                   <div
                     className={cn("bg-accent h-full rounded-full", styles.bar)}
                     style={
@@ -183,7 +187,7 @@ export function Preview({ className }: { className?: string }) {
           </ul>
         </div>
         <div>
-          <p className="mb-3 text-xs font-semibold">Just arrived</p>
+          <p className="font-display mb-3 text-sm font-semibold">Just arrived</p>
           <LiveFeed />
         </div>
       </div>

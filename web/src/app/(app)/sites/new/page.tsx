@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: "Add site" };
 export default async function NewSitePage() {
   const zones = await timezones();
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4">
+    <div className="mx-auto flex max-w-xl flex-col gap-5">
       <Link
         href="/sites"
-        className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-accent flex w-fit items-center gap-1 text-sm font-medium"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Sites

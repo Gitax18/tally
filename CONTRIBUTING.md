@@ -55,7 +55,8 @@ cd .. && make web-dev     # the dashboard on :3010, password: tally-dev-password
 5. Commit with a message in the style of the history: `type: summary`, where `type` is one of
    `feat`, `fix`, `docs`, `test`, `refactor` or `chore`. Explain the why in the body.
 6. Open a pull request. Describe what changed and why, and how you checked it. For dashboard
-   changes, include screenshots in light and dark mode.
+   changes, include screenshots (the dashboard has one theme, light). `node scripts/screenshots.mjs`
+   and `node scripts/banner.mjs` in `web/` regenerate the README images.
 
 ## Code style
 

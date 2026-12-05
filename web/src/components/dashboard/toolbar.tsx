@@ -42,7 +42,10 @@ export function RealtimeCounter({ siteId, initial }: { siteId: string; initial: 
       data-testid="realtime"
     >
       <span
-        className={cn("size-2 rounded-full", count > 0 ? "bg-ok animate-pulse-soft" : "bg-faint")}
+        className={cn(
+          "size-2 rounded-full",
+          count > 0 ? "bg-accent animate-pulse-soft ring-accent/15 ring-4" : "bg-faint",
+        )}
         aria-hidden
       />
       <span className="tabular">
@@ -74,7 +77,7 @@ export function Toolbar({ siteId, periodLabel }: { siteId: string; periodLabel: 
           <DropdownMenu.Content
             align="end"
             sideOffset={6}
-            className="bg-card border-border shadow-lift rounded-control z-50 min-w-44 border p-1"
+            className="bg-card border-border shadow-lift rounded-control animate-fade-in z-50 min-w-48 border p-1"
           >
             {PERIODS.map((p) => (
               <DropdownMenu.Item
@@ -85,7 +88,7 @@ export function Toolbar({ siteId, periodLabel }: { siteId: string; periodLabel: 
                     : navigate({ ...query, period: p.value, from: undefined, to: undefined })
                 }
                 className={cn(
-                  "data-highlighted:bg-surface-2 cursor-pointer rounded-[5px] px-2.5 py-1.5 text-sm outline-none",
+                  "data-highlighted:bg-accent-soft cursor-pointer rounded-[6px] px-2.5 py-1.5 text-sm outline-none",
                   p.value === query.period && "text-accent font-semibold",
                 )}
               >
@@ -133,7 +136,7 @@ function CustomRange({
         description="Both days are included."
         className="max-w-sm"
       >
-        <form action={apply} className="flex flex-col gap-4 p-5">
+        <form action={apply} className="flex flex-col gap-4 p-6">
           <div className="grid grid-cols-2 gap-3">
             <Field label="From" htmlFor="from">
               <Input id="from" name="from" type="date" required defaultValue={query.from} />
@@ -147,7 +150,9 @@ function CustomRange({
               {error}
             </p>
           ) : null}
-          <Button type="submit">Apply</Button>
+          <Button type="submit" variant="accent">
+            Apply
+          </Button>
         </form>
       </DialogContent>
     </Dialog>
@@ -163,16 +168,16 @@ export function FilterChips() {
       {query.filters.map((f) => (
         <li
           key={f.dim}
-          className="bg-accent-soft text-foreground rounded-control flex max-w-full items-center gap-1 py-1 pr-1 pl-2.5 text-sm"
+          className="bg-accent-soft border-accent-tint text-foreground flex max-w-full items-center gap-1 rounded-full border py-1 pr-1 pl-3 text-sm"
         >
           <span className="text-muted-foreground shrink-0">
             {DIMENSIONS[f.dim]?.label ?? f.dim} is
           </span>
-          <span className="truncate font-medium">{displayValue(f.dim, f.value)}</span>
+          <span className="text-accent truncate font-semibold">{displayValue(f.dim, f.value)}</span>
           <button
             type="button"
             onClick={() => navigate(withoutFilter(query, f.dim))}
-            className="text-muted-foreground hover:text-foreground hover:bg-card grid size-6 shrink-0 place-items-center rounded-[5px]"
+            className="text-accent hover:bg-card grid size-6 shrink-0 place-items-center rounded-full"
             aria-label={`Remove the ${DIMENSIONS[f.dim]?.label ?? f.dim} filter`}
           >
             <X className="size-3.5" aria-hidden />

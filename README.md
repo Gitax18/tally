@@ -1,16 +1,13 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-    <img alt="tally: self-hosted, cookie-free web analytics" src="docs/assets/banner-light.png" width="100%">
-  </picture>
+  <img alt="tally: website stats without the spying. Self-hosted, cookie-free web analytics" src="docs/assets/banner.png" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://tally.gitanshu.me"><img alt="Website: tally.gitanshu.me" src="https://img.shields.io/badge/website-tally.gitanshu.me-087c72?style=flat-square"></a>
+  <a href="https://tally.gitanshu.me"><img alt="Website: tally.gitanshu.me" src="https://img.shields.io/badge/website-tally.gitanshu.me-2347e0?style=flat-square"></a>
   <a href="https://github.com/Gitax18/tally/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Gitax18/tally/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-087c72?style=flat-square"></a>
-  <img alt="Tracker: 807 bytes gzipped" src="https://img.shields.io/badge/tracker-807%20B%20gzipped-087c72?style=flat-square">
-  <img alt="Cookies: none" src="https://img.shields.io/badge/cookies-none-087c72?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2347e0?style=flat-square"></a>
+  <img alt="Tracker: 807 bytes gzipped" src="https://img.shields.io/badge/tracker-807%20B%20gzipped-2347e0?style=flat-square">
+  <img alt="Cookies: none" src="https://img.shields.io/badge/cookies-none-2347e0?style=flat-square">
 </p>
 
 <p align="center">
@@ -26,15 +23,12 @@ pages they read and how they found you, without cookies, consent banners or anyt
 people around the web. You run your own copy, so the numbers belong to you.
 
 <p align="center">
-  <a href="https://tally.gitanshu.me"><img alt="See it live at tally.gitanshu.me" src="https://img.shields.io/badge/See%20it%20live-tally.gitanshu.me-087c72?style=for-the-badge"></a>
+  <a href="https://tally.gitanshu.me"><img alt="See it live at tally.gitanshu.me" src="https://img.shields.io/badge/See%20it%20live-tally.gitanshu.me-2347e0?style=for-the-badge"></a>
   &nbsp;
-  <a href="docs/getting-started.md"><img alt="Host your own copy, step by step" src="https://img.shields.io/badge/Host%20your%20own-step%20by%20step-111111?style=for-the-badge"></a>
+  <a href="docs/getting-started.md"><img alt="Host your own copy, step by step" src="https://img.shields.io/badge/Host%20your%20own-step%20by%20step-0e1a3a?style=for-the-badge"></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark.png">
-  <img alt="The tally dashboard: six metrics with their change against the previous period, a chart of the last 30 days, and panels for sources, pages, countries and devices" src="docs/screenshots/dashboard-light.png">
-</picture>
+<img alt="The tally dashboard: six metrics with their change against the previous period, a chart of the last 30 days, and panels for sources, pages, countries and devices" src="docs/screenshots/dashboard.png">
 
 ## Features
 
@@ -136,8 +130,5 @@ design, the tracker under 1 KB, and the stack to plain Postgres and one Go proce
 <br>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/footer-dark.png">
-    <img alt="tally. Your analytics. Your database. Nobody else's." src="docs/assets/footer-light.png" width="100%">
-  </picture>
+  <img alt="tally. Your site, your numbers. Your analytics, in your own database. Nobody else's." src="docs/assets/footer.png" width="100%">
 </p>

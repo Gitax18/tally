@@ -26,8 +26,10 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 /** The tracking snippet in a code block with a copy button. */
 export function Snippet({ code }: { code: string }) {
   return (
-    <div className="border-border bg-surface-2 rounded-control flex flex-col gap-3 border p-3 sm:flex-row sm:items-center">
-      <code className="min-w-0 flex-1 font-mono text-[13px] break-all select-all">{code}</code>
+    <div className="border-accent-tint bg-accent-soft/60 rounded-control flex flex-col gap-3 border p-3 pl-4 sm:flex-row sm:items-center">
+      <code className="text-foreground min-w-0 flex-1 font-mono text-[13px] leading-relaxed break-all select-all">
+        {code}
+      </code>
       <CopyButton text={code} />
     </div>
   );

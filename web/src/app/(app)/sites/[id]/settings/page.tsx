@@ -23,10 +23,10 @@ export default async function SettingsPage({ params }: { params: Promise<{ id: s
     throw err;
   }
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4">
+    <div className="mx-auto flex max-w-xl flex-col gap-5">
       <Link
         href={`/sites/${site.id}`}
-        className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-accent flex w-fit items-center gap-1 text-sm font-medium"
       >
         <ArrowLeft className="size-4" aria-hidden />
         {site.name}

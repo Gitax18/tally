@@ -1,12 +1,11 @@
 /*
- * Motion for the landing page. One orchestrated moment on load (the hero copy rises, the preview
+ * Backgrounds and motion for the landing page. One orchestrated moment on load (the hero copy rises, the preview
  * card fills in: chart, bars and numbers), the live feed after it, and one scroll reveal. Every
  * element's resting style is its final state and the keyframes describe where it starts, so
  * "prefers-reduced-motion" only has to switch the animations off.
  */
 
 .page {
-  --grid-line: color-mix(in srgb, var(--accent) 9%, transparent);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -14,24 +13,39 @@
   scroll-behavior: smooth;
 }
 
-/* The faint grid of the README banner, fading out from behind the hero. */
-.grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 70% 65% at 72% 38%, #000 25%, transparent 75%);
+/* The ledger lines behind the hero, fading out towards the edges and the next section. */
+.heroRules {
+  mask-image: radial-gradient(ellipse 75% 80% at 70% 30%, #000 20%, transparent 78%);
 }
 
-.gridPanel {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(120deg, var(--accent-soft), var(--card) 70%);
-  background-size:
-    40px 40px,
-    40px 40px,
-    auto;
+/* A wash of cobalt light behind the preview card. */
+.glow {
+  top: -14rem;
+  right: -10rem;
+  width: 48rem;
+  height: 40rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(79 111 240 / 0.2),
+    rgb(79 111 240 / 0.06) 60%,
+    transparent
+  );
+}
+
+/* The closing panel: the same ledger lines, white on cobalt, and a lighter blue rising in one corner. */
+.closing {
+  background-image: radial-gradient(
+    ellipse 60% 90% at 100% 100%,
+    rgb(120 150 255 / 0.55),
+    transparent 70%
+  );
+}
+
+.closingRules {
+  background-image: linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 100% 32px;
+  mask-image: linear-gradient(100deg, transparent 15%, #000 70%);
 }
 
 /* Hero copy and the preview card: delays come from --d on each element. */

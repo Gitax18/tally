@@ -1,6 +1,7 @@
 import { AlertTriangle, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TallyMark } from "@/components/logo";
 import { Sparkline } from "@/components/sparkline";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -16,7 +17,7 @@ export default async function SitesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-tight">Sites</h1>
+        <h1 className="font-display text-3xl font-bold tracking-[-0.03em]">Sites</h1>
         <Link href="/sites/new" className={buttonVariants({ variant: "accent", size: "sm" })}>
           <Plus aria-hidden />
           Add site
@@ -24,8 +25,9 @@ export default async function SitesPage() {
       </div>
 
       {sites.length === 0 ? (
-        <Card className="flex flex-col items-center gap-3 px-6 py-14 text-center">
-          <p className="font-medium">No sites yet</p>
+        <Card className="flex flex-col items-center gap-3 border-dashed px-6 py-16 text-center shadow-none">
+          <TallyMark className="size-10" />
+          <p className="font-display mt-2 text-lg font-semibold">No sites yet</p>
           <p className="text-muted-foreground max-w-sm text-sm">
             Add a site to get its tracking snippet. Visits show up here as soon as the snippet is on
             a page.
@@ -42,14 +44,24 @@ export default async function SitesPage() {
                 href={`/sites/${s.id}`}
                 className="group focus-visible:outline-accent block rounded-card focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                <Card className="group-hover:border-border-strong flex flex-col gap-4 p-5 transition-colors">
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold">{s.name}</p>
-                    <p className="text-muted-foreground truncate text-sm">{s.domain}</p>
+                <Card className="group-hover:border-accent-tint group-hover:shadow-lift flex flex-col gap-5 p-5 transition-[border-color,box-shadow] duration-200">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className="bg-accent-soft text-accent font-display grid size-9 shrink-0 place-items-center rounded-[0.625rem] text-base font-bold uppercase"
+                      aria-hidden
+                    >
+                      {s.name.charAt(0)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display truncate text-[17px] font-semibold tracking-[-0.015em]">
+                        {s.name}
+                      </p>
+                      <p className="text-muted-foreground truncate text-sm">{s.domain}</p>
+                    </div>
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className="tabular text-2xl font-semibold">
+                      <p className="tabular font-display text-3xl font-semibold tracking-[-0.03em]">
                         {formatNumber(s.visitors_24h)}
                       </p>
                       <p className="text-muted-foreground text-xs">visitors in the last 24 hours</p>
@@ -82,7 +94,7 @@ function StorageMeter({ usage }: { usage: Usage }) {
         </span>
       </div>
       <div
-        className="bg-surface-2 h-2 overflow-hidden rounded-full"
+        className="bg-accent-soft h-2 overflow-hidden rounded-full"
         role="meter"
         aria-valuemin={0}
         aria-valuemax={100}

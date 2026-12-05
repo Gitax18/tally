@@ -95,10 +95,7 @@ const PROMISES = [
 
 function GetIt({ className }: { className?: string }) {
   return (
-    <a
-      href={REPO}
-      className={cn(buttonVariants({ variant: "accent" }), "h-11 px-5 text-sm", className)}
-    >
+    <a href={REPO} className={cn(buttonVariants({ variant: "accent", size: "lg" }), className)}>
       <GitHubMark className="size-4" />
       Get tally on GitHub
     </a>
@@ -109,8 +106,14 @@ export default function LandingPage() {
   if (process.env.LANDING_PAGE !== "true") redirect("/sites");
 
   return (
-    <div className={cn("flex min-h-screen flex-col", styles.page)}>
-      <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+    <div className={cn("relative isolate flex min-h-screen flex-col overflow-x-clip", styles.page)}>
+      {/* Behind the header and the hero: ledger lines and a wash of cobalt light. */}
+      <div
+        aria-hidden
+        className={cn("ruled absolute inset-x-0 top-0 -z-10 h-[60rem]", styles.heroRules)}
+      />
+      <div aria-hidden className={cn("absolute -z-10", styles.glow)} />
+      <header className="mx-auto flex h-18 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
         <nav className="flex items-center gap-1">
           <a href={REPO} className={buttonVariants({ variant: "ghost", size: "sm" })}>
@@ -125,13 +128,12 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden">
-          <div aria-hidden className={cn("absolute inset-0 -z-10", styles.grid)} />
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 sm:pt-16 lg:grid-cols-[1fr_1.02fr] lg:gap-16 lg:pt-20 lg:pb-28">
+        <section>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-16 lg:pb-28">
             <div className="flex flex-col items-start">
               <h1
                 className={cn(
-                  "max-w-[13ch] text-[2.75rem] text-balance leading-[1.02] font-bold tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]",
+                  "font-display max-w-[12ch] text-[3rem] leading-[0.98] font-bold tracking-[-0.045em] text-balance sm:text-[4rem] lg:text-[4.75rem]",
                   styles.rise,
                 )}
               >
@@ -139,7 +141,7 @@ export default function LandingPage() {
               </h1>
               <p
                 className={cn(
-                  "text-muted-foreground mt-6 max-w-[34rem] text-lg leading-relaxed",
+                  "text-muted-foreground mt-7 max-w-[33rem] text-lg leading-relaxed",
                   styles.rise,
                 )}
                 style={{ "--d": "0.08s" } as React.CSSProperties}
@@ -149,19 +151,19 @@ export default function LandingPage() {
                 the web.
               </p>
               <div
-                className={cn("mt-8 flex flex-wrap gap-3", styles.rise)}
+                className={cn("mt-9 flex flex-wrap gap-3", styles.rise)}
                 style={{ "--d": "0.16s" } as React.CSSProperties}
               >
                 <GetIt />
                 <a
                   href="#how-it-works"
-                  className={cn(buttonVariants({ variant: "secondary" }), "h-11 px-5 text-sm")}
+                  className={buttonVariants({ variant: "secondary", size: "lg" })}
                 >
                   See how it works
                 </a>
               </div>
               <p
-                className={cn("text-muted-foreground mt-5 text-sm", styles.rise)}
+                className={cn("text-muted-foreground mt-6 text-sm", styles.rise)}
                 style={{ "--d": "0.22s" } as React.CSSProperties}
               >
                 Free and open source. You run your own copy, so the numbers are only yours.
@@ -179,61 +181,69 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="border-border border-t">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-            <h2 className="max-w-[24ch] text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
+        <section>
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+            <h2 className="font-display max-w-[20ch] text-4xl font-bold tracking-[-0.035em] text-balance sm:text-5xl">
               The numbers that matter, on one screen
             </h2>
-            <p className="text-muted-foreground mt-4 max-w-[40rem] leading-relaxed">
+            <p className="text-muted-foreground mt-5 max-w-[40rem] text-lg leading-relaxed">
               Open your dashboard and it is all there for every site you add, each number compared
               with the period before. Look at today, the last 30 days, the last 12 months or any
               dates you choose.
             </p>
             <Screenshot className="mt-12" />
-            <ul className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {SEES.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-4">
-                  <span className="bg-accent-soft text-accent grid size-9 shrink-0 place-items-center rounded-lg">
-                    <Icon className="size-[1.125rem]" aria-hidden />
+                <li key={title}>
+                  <span className="bg-accent-soft text-accent grid size-10 place-items-center rounded-[0.75rem]">
+                    <Icon className="size-5" aria-hidden />
                   </span>
-                  <div>
-                    <p className="font-semibold">{title}</p>
-                    <p className="text-muted-foreground mt-0.5 text-[15px] leading-relaxed">
-                      {text}
-                    </p>
-                  </div>
+                  <p className="font-display mt-4 text-lg font-semibold tracking-[-0.015em]">
+                    {title}
+                  </p>
+                  <p className="text-muted-foreground mt-1 text-[15px] leading-relaxed">{text}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="bg-surface-2/60 border-border border-t">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-            <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
-              Kind to your visitors
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-[36rem] leading-relaxed">
-              tally counts visits without collecting anything that could identify a person.
-            </p>
-            <ul className="border-border lg:divide-border mt-12 grid gap-y-10 border-t pt-10 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:border-b lg:pt-0">
+        <section className="bg-card border-border border-y">
+          <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <div>
+              <h2 className="font-display text-4xl font-bold tracking-[-0.035em] text-balance sm:text-5xl">
+                Kind to your visitors
+              </h2>
+              <p className="text-muted-foreground mt-5 max-w-[26rem] text-lg leading-relaxed">
+                tally counts visits without collecting anything that could identify a person.
+              </p>
+              <a
+                href={PRIVACY}
+                className="text-accent mt-6 inline-block font-semibold underline-offset-4 hover:underline"
+              >
+                How tally handles data
+              </a>
+            </div>
+            <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
               {PROMISES.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="lg:px-6 lg:py-8 lg:first:pl-0">
+                <li key={title} className="border-accent-tint border-l-2 pl-5">
                   <Icon className="text-accent size-6" aria-hidden />
-                  <p className="mt-4 font-semibold">{title}</p>
-                  <p className="text-muted-foreground mt-1.5 text-[15px] leading-relaxed">{text}</p>
+                  <p className="font-display mt-3 text-lg font-semibold tracking-[-0.015em]">
+                    {title}
+                  </p>
+                  <p className="text-muted-foreground mt-1 text-[15px] leading-relaxed">{text}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section id="how-it-works" className="border-border scroll-mt-6 border-t">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-            <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
+        <section id="how-it-works" className="scroll-mt-6">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+            <h2 className="font-display text-4xl font-bold tracking-[-0.035em] text-balance sm:text-5xl">
               Three steps to your own stats
             </h2>
-            <ol className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
+            <ol className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-10">
               <Step n={1} title="Set up your own copy">
                 The guide on GitHub walks you through putting tally online. Hosting costs about $12
                 a month, however many sites you add, and tally itself is free.
@@ -241,7 +251,7 @@ export default function LandingPage() {
               <Step n={2} title="Add one line to your site">
                 tally gives each site one line to paste into its pages. Most website builders have a
                 box for exactly this.
-                <code className="bg-card border-border text-foreground mt-4 block overflow-x-auto rounded-lg border px-3 py-2.5 font-mono text-[12.5px] whitespace-nowrap">
+                <code className="bg-accent-soft/60 border-accent-tint text-foreground mt-4 block overflow-x-auto rounded-[0.625rem] border px-3 py-2.5 font-mono text-[12.5px] whitespace-nowrap">
                   {'<script defer src="https://a.your-site.com/s/k3j9x2a0bq.js"></script>'}
                 </code>
               </Step>
@@ -249,7 +259,7 @@ export default function LandingPage() {
                 Visits show up on your dashboard within seconds of someone opening a page.
               </Step>
             </ol>
-            <p className="text-muted-foreground mt-12 max-w-[44rem] leading-relaxed">
+            <p className="text-muted-foreground mt-14 max-w-[44rem] leading-relaxed">
               Not technical? The guide explains every step in order, or a developer friend can set
               it up for you.{" "}
               <a
@@ -262,25 +272,38 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="px-4 pb-20 sm:px-6 sm:pb-24">
+        <section className="px-4 pb-20 sm:px-6 sm:pb-28">
           <div
             className={cn(
-              "border-border mx-auto flex max-w-6xl flex-col items-start gap-6 rounded-[1.25rem] border px-6 py-12 sm:px-12 sm:py-16",
-              styles.gridPanel,
+              "bg-accent text-accent-foreground relative isolate mx-auto flex max-w-6xl flex-col items-start gap-6 overflow-hidden rounded-[1.75rem] px-6 py-14 sm:px-14 sm:py-20",
+              styles.closing,
             )}
           >
-            <h2 className="max-w-[16ch] text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
+            <div aria-hidden className={cn("absolute inset-0 -z-10", styles.closingRules)} />
+            <h2 className="font-display max-w-[14ch] text-4xl leading-[1.02] font-bold tracking-[-0.04em] sm:text-6xl">
               Your site, your numbers.
             </h2>
-            <p className="text-muted-foreground max-w-[34rem] text-lg leading-relaxed">
+            <p className="max-w-[34rem] text-lg leading-relaxed text-white/85">
               tally is free, open source and yours to run. Everything you need to set it up is on
               GitHub.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <GetIt />
+            <div className="mt-2 flex flex-wrap gap-3">
+              <a
+                href={REPO}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "text-accent bg-white shadow-[0_8px_24px_-10px_rgb(6_15_60/0.6)] hover:bg-white/92 focus-visible:outline-white",
+                )}
+              >
+                <GitHubMark className="size-4" />
+                Get tally on GitHub
+              </a>
               <a
                 href={GUIDE}
-                className={cn(buttonVariants({ variant: "secondary" }), "h-11 px-5 text-sm")}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "border-white/40 bg-transparent text-white shadow-none hover:bg-white/10 focus-visible:outline-white",
+                )}
               >
                 <BookOpenText aria-hidden />
                 Read the setup guide
@@ -290,20 +313,20 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-border border-t">
+      <footer className="border-border bg-card border-t">
         <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-3">
             <Logo />
             <span>Free and open source under the MIT license.</span>
           </div>
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
-            <a href={REPO} className="hover:text-foreground">
+            <a href={REPO} className="hover:text-accent">
               GitHub
             </a>
-            <a href={GUIDE} className="hover:text-foreground">
+            <a href={GUIDE} className="hover:text-accent">
               Setup guide
             </a>
-            <a href={PRIVACY} className="hover:text-foreground">
+            <a href={PRIVACY} className="hover:text-accent">
               How tally handles data
             </a>
           </nav>
@@ -313,13 +336,36 @@ export default function LandingPage() {
   );
 }
 
+/** Step numbers written the way tally counts: as tally marks. */
+function StepMarks({ n }: { n: number }) {
+  return (
+    <span className="bg-accent text-accent-foreground grid h-11 w-14 place-items-center rounded-[0.75rem] shadow-[0_8px_20px_-10px_rgb(35_71_224/0.7)]">
+      <svg viewBox="0 0 28 20" className="h-5 w-7" aria-hidden>
+        {Array.from({ length: n }, (_, i) => {
+          const x = 14 + (i - (n - 1) / 2) * 6;
+          return (
+            <line
+              key={i}
+              x1={x}
+              x2={x}
+              y1="2"
+              y2="18"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
+          );
+        })}
+      </svg>
+    </span>
+  );
+}
+
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <li className="flex min-w-0 flex-col">
-      <span className="bg-accent text-accent-foreground grid size-9 place-items-center rounded-full text-sm font-bold">
-        {n}
-      </span>
-      <p className="mt-5 text-lg font-semibold">{title}</p>
+      <StepMarks n={n} />
+      <p className="font-display mt-6 text-xl font-semibold tracking-[-0.02em]">{title}</p>
       <div className="text-muted-foreground mt-2 text-[15px] leading-relaxed">{children}</div>
     </li>
   );

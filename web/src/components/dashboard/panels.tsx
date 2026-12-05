@@ -37,11 +37,11 @@ export function Panel({
   const info = DIMENSIONS[tab]!;
   return (
     <Card className="flex min-h-96 flex-col" data-testid={`panel-${panel.id}`}>
-      <div className="flex items-center justify-between gap-2 px-5 pt-4">
-        <h2 className="font-semibold">{panel.title}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pt-5">
+        <h2 className="font-display text-lg font-semibold tracking-[-0.015em]">{panel.title}</h2>
         {panel.tabs.length > 1 ? (
           <div
-            className="flex flex-wrap justify-end gap-x-3 gap-y-1"
+            className="bg-surface-2 flex flex-wrap justify-end gap-0.5 rounded-[0.625rem] p-0.5"
             role="tablist"
             aria-label={panel.title}
           >
@@ -53,9 +53,9 @@ export function Panel({
                 aria-selected={t.dim === tab}
                 onClick={() => setTab(t.dim)}
                 className={cn(
-                  "text-[13px] font-medium underline-offset-[6px]",
+                  "focus-visible:outline-accent rounded-[0.5rem] px-2.5 py-1 text-[13px] font-medium transition-colors focus-visible:outline-2",
                   t.dim === tab
-                    ? "text-foreground decoration-accent underline decoration-2"
+                    ? "bg-card text-accent shadow-[0_1px_2px_rgb(14_26_58/0.1)]"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -65,7 +65,7 @@ export function Panel({
           </div>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col px-5 pt-3 pb-4">
+      <div className="flex flex-1 flex-col px-5 pt-4 pb-4">
         <BreakdownTable
           dim={tab}
           rows={breakdown?.rows ?? []}
@@ -76,7 +76,7 @@ export function Panel({
           <button
             type="button"
             onClick={() => setDetailsOpen(true)}
-            className="text-muted-foreground hover:text-foreground mt-auto flex items-center gap-1.5 self-center pt-3 text-[13px] font-medium"
+            className="text-muted-foreground hover:text-accent hover:bg-accent-soft rounded-control mt-auto flex items-center gap-1.5 self-center px-3 py-1.5 text-[13px] font-medium transition-colors"
           >
             <Maximize2 className="size-3.5" aria-hidden />
             Details
@@ -108,7 +108,7 @@ function BreakdownTable({
   const info = DIMENSIONS[dim]!;
   if (rows.length === 0) {
     return (
-      <p className="text-muted-foreground grid flex-1 place-items-center py-10 text-sm">
+      <p className="text-muted-foreground border-border grid flex-1 place-items-center rounded-control border border-dashed py-10 text-sm">
         No data for this period
       </p>
     );
@@ -137,17 +137,15 @@ function BreakdownTable({
                   onPick?.();
                   navigate(withFilter(query, { dim, value: row.value }));
                 }}
-                className="relative flex h-8 w-full items-center overflow-hidden rounded-[5px] px-2 text-left enabled:cursor-pointer"
+                className="focus-visible:outline-accent relative flex h-8 w-full items-center overflow-hidden rounded-[6px] px-2.5 text-left focus-visible:outline-2 enabled:cursor-pointer"
                 title={filtered ? undefined : `Filter by ${displayValue(dim, row.value)}`}
               >
                 <span
-                  className="bg-accent-soft absolute inset-y-0 left-0 rounded-[5px] transition-[width]"
+                  className="bg-accent-soft group-hover:bg-accent-tint absolute inset-y-0 left-0 rounded-[6px] transition-[width,background-color]"
                   style={{ width: `${(row.visitors / max) * 100}%` }}
                   aria-hidden
                 />
-                <span className="relative truncate group-hover:underline group-hover:underline-offset-2">
-                  {displayValue(dim, row.value)}
-                </span>
+                <span className="relative truncate">{displayValue(dim, row.value)}</span>
               </button>
             </td>
             {columns.map((col) => (
@@ -211,7 +209,7 @@ function DetailsDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent title={info.label} description="Click a row to filter the dashboard by it.">
-        <div className="border-border border-b px-5 py-3">
+        <div className="border-border border-b px-6 py-3">
           <div className="relative">
             <Search
               className="text-faint pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
@@ -227,7 +225,7 @@ function DetailsDialog({
             />
           </div>
         </div>
-        <div className="min-h-48 overflow-y-auto px-5 py-3">
+        <div className="min-h-48 overflow-y-auto px-6 py-3">
           {result?.error ? (
             <p className="text-bad py-8 text-center text-sm">Could not load this list.</p>
           ) : result?.data ? (
