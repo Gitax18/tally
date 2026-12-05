@@ -62,6 +62,7 @@ export default defineConfig({
         API_URL: `http://127.0.0.1:${API_PORT}`,
         API_SECRET,
         SESSION_SECRET: "e2e-session-secret-0123456789abcdef0123",
+        LANDING_PAGE: "true",
       },
       url: `http://127.0.0.1:${WEB_PORT}/login`,
       timeout: 60_000,

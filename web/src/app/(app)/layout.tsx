@@ -8,7 +8,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="border-border bg-card/80 sticky top-0 z-30 border-b backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Logo />
+          <Logo href="/sites" />
           <form action={logout}>
             <Button type="submit" variant="ghost" size="sm">
               <LogOut aria-hidden />

@@ -339,6 +339,7 @@ The dashboard is the main way in, but the same data is available as JSON. See [A
 | `API_SECRET` | The same value as the service's |
 | `SESSION_SECRET` | 32 or more random characters (`openssl rand -hex 32`); signs the login cookie |
 | `TRUST_FORWARDED_FOR` | Only outside Vercel, behind a proxy: use `X-Forwarded-For` for the sign-in rate limit |
+| `LANDING_PAGE` | `true` shows a public page about tally at `/`, which search engines may index. Leave it unset to keep the dashboard private: `/` then goes straight to the sites list at `/sites` |
 
 ## API
 

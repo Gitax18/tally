@@ -1,0 +1,154 @@
+/*
+ * Motion for the landing page. One orchestrated moment on load (the hero copy rises, the preview
+ * card fills in: chart, bars and numbers), the live feed after it, and one scroll reveal. Every
+ * element's resting style is its final state and the keyframes describe where it starts, so
+ * "prefers-reduced-motion" only has to switch the animations off.
+ */
+
+.page {
+  --grid-line: color-mix(in srgb, var(--accent) 9%, transparent);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:global(html):has(.page) {
+  scroll-behavior: smooth;
+}
+
+/* The faint grid of the README banner, fading out from behind the hero. */
+.grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 70% 65% at 72% 38%, #000 25%, transparent 75%);
+}
+
+.gridPanel {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(120deg, var(--accent-soft), var(--card) 70%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    auto;
+}
+
+/* Hero copy and the preview card: delays come from --d on each element. */
+.rise {
+  animation: rise 0.8s var(--ease-out) var(--d, 0s) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* The preview chart: the line draws itself, then the area and last period's line appear. */
+.line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.75s both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.area,
+.previous {
+  animation: appear 0.9s ease-out 1.7s both;
+}
+
+.dot {
+  animation: appear 0.4s ease-out 2.4s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* "How they found you" bars grow from the left, one after another. */
+.bar {
+  transform-origin: left center;
+  animation: grow 1s var(--ease-out) var(--d, 1s) both;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The live indicator: a soft ring that keeps spreading from the dot. */
+.ping {
+  opacity: 0;
+  animation: ping 2s ease-out infinite;
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* A new arrival slides into the top of the feed; the list fades out at the bottom. */
+.feed {
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+.arrive {
+  animation: arrive 0.6s var(--ease-out) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* The dashboard screenshot settles into place as it scrolls into view, where supported. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0.4;
+      transform: translateY(28px) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.page) {
+    scroll-behavior: auto;
+  }
+
+  .rise,
+  .line,
+  .area,
+  .previous,
+  .dot,
+  .bar,
+  .ping,
+  .arrive,
+  .reveal {
+    animation: none;
+  }
+}
