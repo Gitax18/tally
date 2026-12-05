@@ -11,7 +11,7 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ next?: string | string[] }>;
 }) {
-  if (await isSignedIn()) redirect("/");
+  if (await isSignedIn()) redirect("/sites");
   const { next } = await searchParams;
   return (
     <main className="grid min-h-screen place-items-center px-4">
@@ -19,7 +19,7 @@ export default async function LoginPage({
         <div className="flex justify-center">
           <Logo />
         </div>
-        <LoginForm next={typeof next === "string" ? next : "/"} />
+        <LoginForm next={typeof next === "string" ? next : "/sites"} />
       </div>
     </main>
   );

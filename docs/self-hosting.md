@@ -19,11 +19,11 @@ Heroku: Go service (1 Basic dyno) ──► Heroku Postgres (Essential)
 Vercel: Next.js dashboard  ◄── you, signed in with the admin password
 ```
 
-| Piece | Plan | Cost per month |
-|---|---|---|
-| Vercel (dashboard) | Hobby | $0 |
-| Heroku dyno | Basic. Eco is cheaper but sleeps after 30 idle minutes, so the first visit after a quiet spell waits for the dyno to wake | $7 |
-| Heroku Postgres | Essential-0 (1 GB, about 2 million pageviews); move up when the storage meter says so | $5 |
+| Piece              | Plan                                                                                                                      | Cost per month |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Vercel (dashboard) | Hobby                                                                                                                     | $0             |
+| Heroku dyno        | Basic. Eco is cheaper but sleeps after 30 idle minutes, so the first visit after a quiet spell waits for the dyno to wake | $7             |
+| Heroku Postgres    | Essential-0 (1 GB, about 2 million pageviews); move up when the storage meter says so                                     | $5             |
 
 That is about $12 a month for any number of sites, up to roughly a million pageviews a month.
 Prices change; check Heroku's before you sign up.
@@ -65,13 +65,22 @@ Check it: `curl https://my-tally-xxxx.herokuapp.com/healthz` answers `ok`. Note 
 ### Use your own domain
 
 Ad blockers commonly block analytics requests to `*.herokuapp.com`. A neutral subdomain of your
-own avoids most of that (the script and endpoint paths, `/s/` and `/e`, are neutral already):
+own avoids most of that (the script and endpoint paths, `/s/` and `/e`, are neutral already).
+A subdomain of the site you track works best, because the requests are then first-party. Pick a
+plain name such as `a.` or `e.`: block lists match names like `analytics`, `stats`, `track` and
+`metrics`.
 
 ```sh
 heroku domains:add a.example.com     # prints a DNS target
 # add a CNAME record: a.example.com → that DNS target
 heroku certs:auto:enable             # free TLS certificate
 ```
+
+- **Cloudflare DNS:** set the record to **DNS only** (grey cloud). If it is proxied, Heroku can't
+  issue the certificate, and every visitor appears to come from a Cloudflare address, which gives
+  wrong countries and merges visitors.
+- **CAA records:** if your domain has any (`dig CAA example.com`), one of them must allow
+  `letsencrypt.org`, which issues both Heroku's and Vercel's certificates.
 
 From here on, the service's URL is `https://a.example.com`.
 
@@ -84,17 +93,22 @@ From here on, the service's URL is `https://a.example.com`.
 
 Either way, set these environment variables:
 
-| Variable | Value |
-|---|---|
-| `API_URL` | The service's public URL, for example `https://a.example.com`. The snippet the dashboard shows is built from it, so use the custom domain, not the herokuapp.com one |
-| `API_SECRET` | The same value as on Heroku |
-| `SESSION_SECRET` | 32 or more random characters: `openssl rand -hex 32`. Signs the login cookie; changing it signs you out |
+| Variable         | Value                                                                                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_URL`        | The service's public URL, for example `https://a.example.com`. The snippet the dashboard shows is built from it, so use the custom domain, not the herokuapp.com one |
+| `API_SECRET`     | The same value as on Heroku                                                                                                                                          |
+| `SESSION_SECRET` | 32 or more random characters: `openssl rand -hex 32`. Signs the login cookie; changing it signs you out                                                              |
+
+You can mark `API_SECRET` and `SESSION_SECRET` as **Sensitive**: the dashboard reads them only
+when it handles a request, never while it builds.
 
 Then, under **Settings → Functions**, set the function region next to your Heroku region:
 `iad1` (Washington, D.C.) for Heroku's US region, `dub1` (Dublin) for the EU region. Every
 dashboard page makes several calls to the service, so this keeps it fast.
 
-Optionally give the dashboard its own domain too, such as `stats.example.com`.
+Optionally give the dashboard its own domain too, such as `stats.example.com`: add it under
+**Settings → Domains** and create the DNS record Vercel shows (DNS only on Cloudflare, as above).
+The login cookie is tied to that exact hostname, so other sites on your domain never see it.
 
 ## 4. Add a site
 
@@ -117,37 +131,94 @@ The page keeps waiting until the first event arrives. Then:
 If the site sends a Content-Security-Policy, allow the service's origin in both `script-src` and
 `connect-src`. Single-page apps need nothing extra: the script follows `history.pushState`.
 
+## 5. Optional: continuous deployment from GitHub
+
+With this set up, every push to `main` that passes CI goes live on its own. The `deploy` job in
+`.github/workflows/ci.yml` pushes the service to Heroku, waits for the release phase (the
+migrations) to succeed and checks `/healthz`. Only then does it build the dashboard and deploy it
+to Vercel, so the dashboard never runs ahead of the API it calls. Pull requests run CI only. In a
+repository without the setup below, for example a fork, the job is skipped.
+
+- A commit that changes nothing the service is built from (docs, or only the dashboard) doesn't
+  redeploy the service. A deploy restarts the dyno, and a Basic dyno drops requests for a few
+  seconds while it restarts.
+- Only the tip of `main` goes live. A run that finishes CI after a newer commit was pushed deploys
+  nothing.
+- If the release phase fails, the previous release keeps serving. The job then fails and prints
+  the migration log, and the dashboard isn't deployed.
+
+Set it up once:
+
+1. **A Heroku token for GitHub.** Make a separate one, so you can revoke it without touching your
+   own login: `heroku authorizations:create --description "tally GitHub deploy"`, and keep the
+   `Token` it prints.
+2. **Vercel.** In the dashboard's project, open **Settings → Git** and disconnect the repository.
+   Otherwise Vercel also deploys every push on its own, including commits that fail CI, and it can
+   go live before the service. Then, in a clone of the repository, run `vercel link` and read
+   `orgId` and `projectId` from `.vercel/project.json`. Make a token under **Account Settings →
+   Tokens**. If you give it an expiry date, note when it runs out.
+3. **GitHub**, in the repository's **Settings**:
+    - **Environments → New environment** named `production`. Under _Deployment branches_, allow
+      `main` only. Add two environment secrets: `HEROKU_API_KEY` (the Heroku token) and
+      `VERCEL_TOKEN`.
+    - **Secrets and variables → Actions → Variables**: add these as _repository_ variables, not
+      environment ones. The job reads `HEROKU_APP_NAME` before it starts, to decide whether to run.
+
+        | Variable            | Value                                                     |
+        | ------------------- | --------------------------------------------------------- |
+        | `HEROKU_APP_NAME`   | The Heroku app's name                                     |
+        | `API_URL`           | The service's public URL, such as `https://a.example.com` |
+        | `DASHBOARD_URL`     | The dashboard's URL, such as `https://stats.example.com`  |
+        | `VERCEL_ORG_ID`     | `orgId` from `.vercel/project.json`                       |
+        | `VERCEL_PROJECT_ID` | `projectId` from `.vercel/project.json`                   |
+
+The next push to `main` deploys both. Follow it under the repository's **Actions** tab. The
+`production` environment lists every deployment.
+
+**Migrations must work with the previous release.** The release phase applies them while the old
+dyno is still serving, and the old dashboard keeps running until the new one is deployed. Add
+tables and columns in one release, and remove what is no longer used in a later one.
+
+**Rolling back.** `heroku rollback` puts the previous release of the service back. It doesn't undo
+migrations. For the dashboard, use **Instant Rollback** on an earlier deployment in Vercel. Vercel
+then keeps your domain on that deployment, and later deploys don't go live until you undo the
+rollback. After a failed release you can also retry the same commit, once the cause is fixed,
+with `heroku releases:retry`.
+
 ## Configuration
 
 ### Service (Heroku)
 
-| Variable | Default | |
-|---|---|---|
-| `DATABASE_URL` | (set by the add-on) | Postgres connection URL |
-| `API_SECRET` | (required) | At least 32 characters: letters, digits, `-` and `_` |
-| `ADMIN_PASSWORD_HASH` | (required) | Output of `hash-password` |
-| `RETENTION_MONTHS` | `24` | Data older than this is deleted daily (1 to 120) |
-| `DB_LIMIT_MB` | `1024` | The database plan's storage limit, for the dashboard's meter. Essential-0: 1024, Essential-1: 10240, Essential-2: 32768 |
-| `GEOIP_DOWNLOAD` | `true` | Download DB-IP's free country database when the service starts. `false` turns country lookups off unless `GEOIP_PATH` is set |
-| `GEOIP_PATH` | | Use this local `.mmdb` country database instead of downloading one |
-| `TRUST_PROXY` | `true` on Heroku, else `false` | Take the client IP from the last `X-Forwarded-For` entry. Only enable it behind a proxy that appends the real client address there |
-| `PORT`, `LISTEN_HOST` | `8090`, all interfaces | Heroku sets `PORT` |
-| `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
-| `SHUTDOWN_TIMEOUT` | `25s` | How long to drain queued events on shutdown (Heroku allows 30s) |
+| Variable              | Default                        |                                                                                                                                    |
+| --------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`        | (set by the add-on)            | Postgres connection URL                                                                                                            |
+| `API_SECRET`          | (required)                     | At least 32 characters: letters, digits, `-` and `_`                                                                               |
+| `ADMIN_PASSWORD_HASH` | (required)                     | Output of `hash-password`                                                                                                          |
+| `RETENTION_MONTHS`    | `24`                           | Data older than this is deleted daily (1 to 120)                                                                                   |
+| `DB_LIMIT_MB`         | `1024`                         | The database plan's storage limit, for the dashboard's meter. Essential-0: 1024, Essential-1: 10240, Essential-2: 32768            |
+| `GEOIP_DOWNLOAD`      | `true`                         | Download DB-IP's free country database when the service starts. `false` turns country lookups off unless `GEOIP_PATH` is set       |
+| `GEOIP_PATH`          |                                | Use this local `.mmdb` country database instead of downloading one                                                                 |
+| `TRUST_PROXY`         | `true` on Heroku, else `false` | Take the client IP from the last `X-Forwarded-For` entry. Only enable it behind a proxy that appends the real client address there |
+| `PORT`, `LISTEN_HOST` | `8090`, all interfaces         | Heroku sets `PORT`                                                                                                                 |
+| `LOG_LEVEL`           | `info`                         | `debug`, `info`, `warn` or `error`                                                                                                 |
+| `SHUTDOWN_TIMEOUT`    | `25s`                          | How long to drain queued events on shutdown (Heroku allows 30s)                                                                    |
 
 ### Dashboard (Vercel)
 
-| Variable | |
-|---|---|
-| `API_URL` | The service's public URL |
-| `API_SECRET` | Same as the service's |
-| `SESSION_SECRET` | 32 or more characters; signs the 30-day login cookie |
-| `TRUST_FORWARDED_FOR` | Only when hosting the dashboard outside Vercel behind a proxy: `true` makes the sign-in rate limit use the `X-Forwarded-For` / `X-Real-IP` address |
+| Variable              |                                                                                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_URL`             | The service's public URL                                                                                                                                                                                        |
+| `API_SECRET`          | Same as the service's                                                                                                                                                                                           |
+| `SESSION_SECRET`      | 32 or more characters; signs the 30-day login cookie                                                                                                                                                            |
+| `TRUST_FORWARDED_FOR` | Only when hosting the dashboard outside Vercel behind a proxy: `true` makes the sign-in rate limit use the `X-Forwarded-For` / `X-Real-IP` address                                                              |
+| `LANDING_PAGE`        | `true` shows a public page about tally at `/`, which search engines may index. Leave it unset to keep the dashboard private: `/` then goes straight to the sites list at `/sites`. Changing it needs a redeploy |
 
 ## Running it
 
-- **Updating.** Pull the new version and `git push heroku main`; migrations run in Heroku's
-  release phase before the new version takes traffic. Vercel redeploys the dashboard on push.
+- **Updating.** With [continuous deployment](#5-optional-continuous-deployment-from-github),
+  push to `main` and CI deploys both pieces. Without it, pull the new version and
+  `git push heroku main`; migrations run in Heroku's release phase before the new version takes
+  traffic. Vercel's Git integration redeploys the dashboard on push.
 - **Changing the password.** Make a new hash and `heroku config:set ADMIN_PASSWORD_HASH='...'`.
   Browsers that are already signed in stay signed in until their cookie expires; change
   `SESSION_SECRET` on Vercel as well to sign everyone out.

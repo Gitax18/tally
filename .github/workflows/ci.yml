@@ -110,3 +110,68 @@ jobs:
         with:
           name: e2e-results
           path: web/test-results/
+
+  # Production: every push to main that passes the jobs above. The service goes to Heroku first
+  # (its release phase applies the migrations), then the dashboard to Vercel, so the dashboard
+  # never runs ahead of the API it calls. Skipped until the repository is set up for it (the
+  # HEROKU_APP_NAME variable; docs/self-hosting.md, section 5), so forks skip it.
+  deploy:
+    needs: [go, web, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HEROKU_APP_NAME != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.DASHBOARD_URL }}
+    # One deploy at a time, never cut off halfway. A newer run that is waiting replaces an older
+    # one that is waiting. One job, not two: the queue works per job, so a second job in the
+    # same group could cancel a newer run's waiting deploy.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      HEROKU_APP_NAME: ${{ vars.HEROKU_APP_NAME }}
+      API_URL: ${{ vars.API_URL }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # Heroku refuses pushes from a shallow clone
+      # When an older run finishes CI after a newer one, it must not put older code back.
+      - name: Check this is still the tip of main
+        id: tip
+        run: |
+          tip="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$tip" != "$GITHUB_SHA" ]; then
+            echo "main has moved on to ${tip:0:7}; its own run deploys it. Skipping."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy the service to Heroku
+        if: steps.tip.outputs.stale != 'true'
+        run: scripts/deploy-heroku.sh
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+      - uses: pnpm/action-setup@v6
+        if: steps.tip.outputs.stale != 'true'
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v5
+        if: steps.tip.outputs.stale != 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      # Builds here with the project's production settings (Root Directory: web) and uploads the
+      # result. The secrets are read at request time, not at build time, so they may be marked
+      # Sensitive on Vercel.
+      - name: Deploy the dashboard to Vercel
+        if: steps.tip.outputs.stale != 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npm install --global vercel@68.0.0
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          curl -fsS -o /dev/null --retry 6 --retry-delay 5 --retry-all-errors "${DASHBOARD_URL%/}/login"

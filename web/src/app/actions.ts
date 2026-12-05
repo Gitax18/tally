@@ -17,7 +17,9 @@ export type FormState = {
 
 /** Only same-site paths are followed after login, never another origin. */
 function safeNext(next: unknown): string {
-  return typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  return typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
+    ? next
+    : "/sites";
 }
 
 export async function login(_: FormState, form: FormData): Promise<FormState> {
@@ -97,5 +99,5 @@ export async function deleteSite(_: FormState, form: FormData): Promise<FormStat
   } catch (err) {
     return siteError(err);
   }
-  redirect("/");
+  redirect("/sites");
 }
