@@ -6,7 +6,7 @@
   <a href="https://tally.gitanshu.me"><img alt="Website: tally.gitanshu.me" src="https://img.shields.io/badge/website-tally.gitanshu.me-2347e0?style=flat-square"></a>
   <a href="https://github.com/Gitax18/tally/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Gitax18/tally/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2347e0?style=flat-square"></a>
-  <img alt="Tracker: 807 bytes gzipped" src="https://img.shields.io/badge/tracker-807%20B%20gzipped-2347e0?style=flat-square">
+  <img alt="Tracker: 787 bytes gzipped" src="https://img.shields.io/badge/tracker-787%20B%20gzipped-2347e0?style=flat-square">
   <img alt="Cookies: none" src="https://img.shields.io/badge/cookies-none-2347e0?style=flat-square">
 </p>
 
@@ -40,7 +40,7 @@ people around the web. You run your own copy, so the numbers belong to you.
 - **Click to filter**, any period or custom range, every number in the site's own time zone.
 - **Live visitor count**, refreshed every 30 seconds.
 - **Private by design:** no cookies, no stored IP addresses, no cross-site tracking.
-- **Tiny and fast:** the tracker is 807 bytes gzipped and never delays your page.
+- **Tiny and fast:** the tracker is 787 bytes gzipped and never blocks your page from appearing.
 - **Any number of sites** for about $12 a month in hosting.
 
 ## How it works

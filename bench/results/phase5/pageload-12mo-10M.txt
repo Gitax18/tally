@@ -1,0 +1,21 @@
+date: 2026-12-16T10:55:58Z  commit: 1a13f66  events: 10000000
+run 1: 15 requests, 0 not 200, 6 over 15 s, slowest 19.3 s (timeseries?period=12mo)
+run 2: 15 requests, 0 not 200, 5 over 15 s, slowest 21.7 s (timeseries?period=12mo)
+run 3: 15 requests, 0 not 200, 5 over 15 s, slowest 21.6 s (timeseries?period=12mo)
+
+per request, run 1 (s):
+    19.3  timeseries?period=12mo
+    17.8  breakdown?period=12mo&dimension=browser&limit=10
+    17.7  breakdown?period=12mo&dimension=os&limit=10
+    15.9  breakdown?period=12mo&dimension=device&limit=10
+    15.7  breakdown?period=12mo&dimension=country&limit=10
+    15.0  summary?period=12mo
+    12.3  breakdown?period=12mo&dimension=utm_medium&limit=10
+    12.3  breakdown?period=12mo&dimension=source&limit=10
+    11.9  breakdown?period=12mo&dimension=referrer&limit=10
+    11.7  breakdown?period=12mo&dimension=utm_source&limit=10
+    11.2  breakdown?period=12mo&dimension=utm_campaign&limit=10
+     8.1  breakdown?period=12mo&dimension=exit_page&limit=10
+     7.6  breakdown?period=12mo&dimension=entry_page&limit=10
+     7.5  breakdown?period=12mo&dimension=page&limit=10
+     0.0  realtime

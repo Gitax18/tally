@@ -89,7 +89,7 @@ const PROMISES = [
   {
     icon: Feather,
     title: "Your site stays fast",
-    text: "The script that counts visits weighs less than one kilobyte, so your pages load as quickly as before.",
+    text: "The script that counts visits weighs less than one kilobyte and never holds up your pages from appearing.",
   },
 ];
 

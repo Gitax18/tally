@@ -1,0 +1,41 @@
+date: 2026-12-16T11:05:11Z  commit: 1a13f66
+
+== production build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully in 961ms
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/sites/[id]/breakdown
+├ ƒ /api/sites/[id]/realtime
+├ ○ /icon.svg
+├ ƒ /login
+├ ƒ /sites
+├ ƒ /sites/[id]
+├ ƒ /sites/[id]/settings
+└ ƒ /sites/new
+ƒ Proxy (Middleware)
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+.next/static: 17 JS files, 1209516 bytes; all static assets 1871494 bytes
+
+== first-load JavaScript
+route	status	scripts	raw_bytes	gzip_bytes
+/	200	8	512856	154022
+/login	200	8	501767	150240
+/sites	200	7	467730	139398
+/sites/new	200	9	506690	152331
+/sites/[id]	200	10	1040722	308630
+/sites/[id]/settings	200	9	506690	152331
+
+== tracker
+scenario	runs	fcp_ms	domcontentloaded_ms	load_ms	beacons_received
+no tracker	10	12.0	4.4	4.5	0
+tracker	10	12.0	9.6	9.7	0
+tracker, /e answers after 3 s	10	12.0	9.8	9.8	0
+tracker, script arrives after 3 s	10	12.0	3012.2	3012.3	0
+
+== Lighthouse performance (3 runs each)
+landing   mobile  lighthouse 13.8.0  score 94 (69-95)  FCP ms 1055 (1054-1079)  LCP ms 3016 (3008-3034)  TBT ms 17 (13-1306)  final url http://127.0.0.1:3010/
+landing   desktop lighthouse 13.8.0  score 100 (100-100)  FCP ms 286 (285-287)  LCP ms 286 (285-287)  TBT ms 0 (0-0)  final url http://127.0.0.1:3010/
+dashboard mobile  lighthouse 13.8.0  score 99 (99-99)  FCP ms 622 (622-646)  LCP ms 622 (622-646)  TBT ms 124 (124-131)  final url http://127.0.0.1:3010/sites/seedsite01?period=30d
+dashboard desktop lighthouse 13.8.0  score 100 (100-100)  FCP ms 174 (174-175)  LCP ms 174 (174-175)  TBT ms 0 (0-0)  final url http://127.0.0.1:3010/sites/seedsite01?period=30d

@@ -1,0 +1,30 @@
+date: 2026-12-16T09:34:42Z  commit: 1a13f66
+A1 {"client_errors":3000,"dropped_at_last_poll":0,"events_rows":10092,"exit_after_sigterm_s":0.704837584,"exit_code":0,"log_left":null,"log_queue_drained":651,"lost":0,"mode":"shutdown","queue_at_last_poll":652,"rps":1000,"sent":13092,"shutdown_timeout":"","sigterm_after_s":10.09100675,"status_202":10092,"status_other":0}
+B1 {"client_errors":4501,"dropped_at_last_poll":0,"events_rows":21791,"exit_after_sigterm_s":9.514877083,"exit_code":0,"log_left":null,"log_queue_drained":8070,"lost":0,"mode":"shutdown","queue_at_last_poll":8071,"rps":1500,"sent":26292,"shutdown_timeout":"","sigterm_after_s":14.527156917,"status_202":21791,"status_other":0}
+C1 {"client_errors":4501,"dropped_at_last_poll":0,"events_rows":12430,"exit_after_sigterm_s":5.004421375,"exit_code":1,"log_left":4396,"log_queue_drained":null,"lost":4396,"mode":"shutdown","queue_at_last_poll":8049,"rps":1500,"sent":21327,"shutdown_timeout":"5s","sigterm_after_s":11.217006542,"status_202":16826,"status_other":0}
+R1 {"duplicate_visits":0,"events":4000,"events_with_expected_engagement":4000,"failed":0,"mode":"restart","non_202":0,"orphaned_after_restart":0,"orphaned_before_restart":0,"restart_to_healthy_s":0.104137291,"sessions":2000,"sessions_engaged_12000ms":2000,"sessions_with_2_pageviews_a_to_b":2000,"visitors":2000}
+A2 {"client_errors":3001,"dropped_at_last_poll":0,"events_rows":10003,"exit_after_sigterm_s":1.723836208,"exit_code":0,"log_left":null,"log_queue_drained":1552,"lost":0,"mode":"shutdown","queue_at_last_poll":1551,"rps":1000,"sent":13004,"shutdown_timeout":"","sigterm_after_s":10.002501625,"status_202":10003,"status_other":0}
+B2 {"client_errors":4501,"dropped_at_last_poll":0,"events_rows":16226,"exit_after_sigterm_s":8.361700333,"exit_code":0,"log_left":null,"log_queue_drained":8031,"lost":0,"mode":"shutdown","queue_at_last_poll":8031,"rps":1500,"sent":20727,"shutdown_timeout":"","sigterm_after_s":10.817212958,"status_202":16226,"status_other":0}
+C2 {"client_errors":4501,"dropped_at_last_poll":0,"events_rows":16272,"exit_after_sigterm_s":5.003911042,"exit_code":1,"log_left":3594,"log_queue_drained":null,"lost":3594,"mode":"shutdown","queue_at_last_poll":8061,"rps":1500,"sent":24367,"shutdown_timeout":"5s","sigterm_after_s":13.243956458,"status_202":19866,"status_other":0}
+R2 {"duplicate_visits":0,"events":4000,"events_with_expected_engagement":4000,"failed":0,"mode":"restart","non_202":0,"orphaned_after_restart":0,"orphaned_before_restart":0,"restart_to_healthy_s":0.105808375,"sessions":2000,"sessions_engaged_12000ms":2000,"sessions_with_2_pageviews_a_to_b":2000,"visitors":2000}
+A3 {"client_errors":3001,"dropped_at_last_poll":0,"events_rows":10012,"exit_after_sigterm_s":1.6179627079999999,"exit_code":0,"log_left":null,"log_queue_drained":1521,"lost":0,"mode":"shutdown","queue_at_last_poll":1521,"rps":1000,"sent":13013,"shutdown_timeout":"","sigterm_after_s":10.011848708,"status_202":10012,"status_other":0}
+B3 {"client_errors":4501,"dropped_at_last_poll":0,"events_rows":18341,"exit_after_sigterm_s":9.194259334,"exit_code":0,"log_left":null,"log_queue_drained":8004,"lost":0,"mode":"shutdown","queue_at_last_poll":8004,"rps":1500,"sent":22842,"shutdown_timeout":"","sigterm_after_s":12.226807666,"status_202":18341,"status_other":0}
+C3 {"client_errors":4502,"dropped_at_last_poll":0,"events_rows":14201,"exit_after_sigterm_s":5.004872375,"exit_code":1,"log_left":5075,"log_queue_drained":null,"lost":5075,"mode":"shutdown","queue_at_last_poll":8036,"rps":1500,"sent":23778,"shutdown_timeout":"5s","sigterm_after_s":12.850635792,"status_202":19276,"status_other":0}
+R3 {"duplicate_visits":0,"events":4000,"events_with_expected_engagement":4000,"failed":0,"mode":"restart","non_202":0,"orphaned_after_restart":0,"orphaned_before_restart":0,"restart_to_healthy_s":0.105472459,"sessions":2000,"sessions_engaged_12000ms":2000,"sessions_with_2_pageviews_a_to_b":2000,"visitors":2000}
+    correctness_test.go:152: crossing visitors=5000: one 3-pageview visit for 5000, of which spanning 00:00 UTC: 5000
+    correctness_test.go:153: control (31-min gap) visitors=500: second visit started for 500
+    correctness_test.go:154: total sessions=6000 (want 6000), events=16000 (want 16000)
+--- PASS: TestMidnightRollover (25.79s)
+    correctness_test.go:236: visitors=10000
+    correctness_test.go:237: same IP+UA, same site, same day, 60 min apart: same ID for 10000 / 10000
+    correctness_test.go:238: same IP+UA, different site, same day: same ID for 0 / 10000; any overlap between the sites' ID sets: 0
+    correctness_test.go:239: same IP+UA, same site, next day: same ID for 0 / 10000; any overlap between the days' ID sets: 0
+    correctness_test.go:240: distinct IDs among 10000 visitors on one site and day: 10000
+--- PASS: TestVisitorIDs (56.16s)
+    correctness_test.go:266: n=1000000 run=1: collisions=0 (0.4s, 2446611 hashes/s)
+    correctness_test.go:266: n=1000000 run=2: collisions=0 (0.4s, 2516582 hashes/s)
+    correctness_test.go:266: n=1000000 run=3: collisions=0 (0.4s, 2529121 hashes/s)
+    correctness_test.go:266: n=10000000 run=1: collisions=0 (5.2s, 1928687 hashes/s)
+--- PASS: TestCollisions (6.43s)
+PASS
+ok  	github.com/Gitax18/tally/bench/correctness	89.070s

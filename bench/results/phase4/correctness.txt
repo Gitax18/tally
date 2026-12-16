@@ -1,0 +1,39 @@
+== run 1 (2026-12-15T17:29:27Z)
+    correctness_test.go:152: crossing visitors=5000: one 3-pageview visit for 5000, of which spanning 00:00 UTC: 5000
+    correctness_test.go:153: control (31-min gap) visitors=500: second visit started for 500
+    correctness_test.go:154: total sessions=6000 (want 6000), events=16000 (want 16000)
+--- PASS: TestMidnightRollover (21.67s)
+    correctness_test.go:236: visitors=10000
+    correctness_test.go:237: same IP+UA, same site, same day, 60 min apart: same ID for 10000 / 10000
+    correctness_test.go:238: same IP+UA, different site, same day: same ID for 0 / 10000; any overlap between the sites' ID sets: 0
+    correctness_test.go:239: same IP+UA, same site, next day: same ID for 0 / 10000; any overlap between the days' ID sets: 0
+    correctness_test.go:240: distinct IDs among 10000 visitors on one site and day: 10000
+--- PASS: TestVisitorIDs (57.55s)
+PASS
+ok  	github.com/Gitax18/tally/bench/correctness	79.921s
+== run 2 (2026-12-15T17:30:48Z)
+    correctness_test.go:152: crossing visitors=5000: one 3-pageview visit for 5000, of which spanning 00:00 UTC: 5000
+    correctness_test.go:153: control (31-min gap) visitors=500: second visit started for 500
+    correctness_test.go:154: total sessions=6000 (want 6000), events=16000 (want 16000)
+--- PASS: TestMidnightRollover (18.41s)
+    correctness_test.go:236: visitors=10000
+    correctness_test.go:237: same IP+UA, same site, same day, 60 min apart: same ID for 10000 / 10000
+    correctness_test.go:238: same IP+UA, different site, same day: same ID for 0 / 10000; any overlap between the sites' ID sets: 0
+    correctness_test.go:239: same IP+UA, same site, next day: same ID for 0 / 10000; any overlap between the days' ID sets: 0
+    correctness_test.go:240: distinct IDs among 10000 visitors on one site and day: 10000
+--- PASS: TestVisitorIDs (47.84s)
+PASS
+ok  	github.com/Gitax18/tally/bench/correctness	66.646s
+== run 3 (2026-12-15T17:31:56Z)
+    correctness_test.go:152: crossing visitors=5000: one 3-pageview visit for 5000, of which spanning 00:00 UTC: 5000
+    correctness_test.go:153: control (31-min gap) visitors=500: second visit started for 500
+    correctness_test.go:154: total sessions=6000 (want 6000), events=16000 (want 16000)
+--- PASS: TestMidnightRollover (18.12s)
+    correctness_test.go:236: visitors=10000
+    correctness_test.go:237: same IP+UA, same site, same day, 60 min apart: same ID for 10000 / 10000
+    correctness_test.go:238: same IP+UA, different site, same day: same ID for 0 / 10000; any overlap between the sites' ID sets: 0
+    correctness_test.go:239: same IP+UA, same site, next day: same ID for 0 / 10000; any overlap between the days' ID sets: 0
+    correctness_test.go:240: distinct IDs among 10000 visitors on one site and day: 10000
+--- PASS: TestVisitorIDs (74.59s)
+PASS
+ok  	github.com/Gitax18/tally/bench/correctness	93.098s

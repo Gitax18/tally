@@ -1,0 +1,15 @@
+date: 2026-12-15T16:53:22Z  commit: 1a13f66
+
+== rate limit: one IP, 100 req/s for 30 s (3 runs)
+100         100      119    2881    1.31    1.64    2.19      7.2       0        0       4     0.0   0.03   0.03   35.7
+100         100      119    2881    1.31    1.61    2.18      6.2       0        0       4     0.0   0.03   0.03   36.0
+100         100      119    2881    1.30    1.60    2.21     11.4       0        0       4     0.0   0.03   0.03   34.3
+
+== goroutines (3 runs each)
+date: 2026-12-15T16:55:26Z  commit: 1a13f66
+
+
+== goroutines (3 runs each)
+run 1: idle: total=26 app=9   at 2000 req/s: total=35 app=18
+run 2: idle: total=26 app=9   at 2000 req/s: total=34 app=17
+run 3: idle: total=26 app=9   at 2000 req/s: total=34 app=17

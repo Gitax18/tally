@@ -1,0 +1,48 @@
+date: 2026-12-15T16:06:21Z  commit: 1a13f66
+postgres: 17.11 (Debian 17.11-1.pgdg13+2)
+
+run wall=149.4s  tests+subtests: pass=92 fail=0 skip=0  top-level: pass=55 fail=0 skip=0
+run wall=46.2s  tests+subtests: pass=92 fail=0 skip=0  top-level: pass=55 fail=0 skip=0
+run wall=42.6s  tests+subtests: pass=92 fail=0 skip=0  top-level: pass=55 fail=0 skip=0
+
+per-package coverage (run 1):
+  cmd/migrate                    0.0%
+  cmd/server                     0.0%
+  internal/db                    0.0%
+  internal/httpx                 0.0%
+  internal/testdb                0.0%
+  tools/seed                     0.0%
+  tracker/gen                    0.0%
+  tracker/minify                 0.0%
+  internal/geo                   10.0%
+  internal/retention             64.3%
+  internal/sites                 68.3%
+  internal/config                76.1%
+  internal/api                   82.3%
+  internal/clientip              82.8%
+  internal/auth                  83.7%
+  internal/ingest                84.4%
+  internal/visitor               89.8%
+  internal/stats                 91.3%
+  internal/ratelimit             93.3%
+  tracker                        94.7%
+  internal/filter                96.0%
+  migrations                     no tests
+overall (statement-weighted over every package in the profile, run 1):
+total:								(statements)		60.9%
+
+skipped tests (run 1):
+
+go vet:
+  clean
+golangci-lint 2.14.0:
+  clean (0 issues)
+
+pnpm lint:
+  clean
+pnpm typecheck:
+  clean
+pnpm test (vitest):
+   Test Files  1 passed (1)
+        Tests  10 passed (10)
+     Duration  180ms (import 69%, tests 17%, transform 10%, worker 4%)
