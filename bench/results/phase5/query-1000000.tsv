@@ -1,0 +1,50 @@
+-	realtime	0.6	0.5	1.2
+-	sites list	6.8	6.6	7.5
+today	summary	1.5	1.5	1.7
+today	summary filtered country:US	1.6	1.4	1.6
+today	timeseries	2.8	2.8	3.0
+today	breakdown source	1.0	0.9	1.3
+today	breakdown referrer	1.0	1.0	1.3
+today	breakdown utm_source	1.0	0.9	1.1
+today	breakdown utm_medium	1.1	0.9	1.1
+today	breakdown utm_campaign	1.0	0.9	4.3
+today	breakdown page	1.4	1.3	1.6
+today	breakdown entry_page	0.8	0.8	0.9
+today	breakdown exit_page	0.8	0.8	0.9
+today	breakdown country	0.9	0.9	1.0
+today	breakdown browser	0.9	0.9	1.0
+today	breakdown os	0.9	0.9	3.4
+today	breakdown device	0.9	0.9	1.0
+today	PAGE LOAD (all requests in parallel)	5.7	4.6	6.1
+30d	summary	26.7	25.6	29.0
+30d	summary filtered country:US	23.7	22.7	25.7
+30d	timeseries	70.9	69.2	73.1
+30d	breakdown source	32.9	32.3	36.6
+30d	breakdown referrer	33.0	31.9	34.1
+30d	breakdown utm_source	33.0	32.7	33.5
+30d	breakdown utm_medium	32.9	31.4	36.9
+30d	breakdown utm_campaign	32.1	31.6	34.8
+30d	breakdown page	48.4	45.1	56.1
+30d	breakdown entry_page	20.7	19.9	23.7
+30d	breakdown exit_page	20.4	20.1	21.1
+30d	breakdown country	33.4	32.6	39.5
+30d	breakdown browser	32.4	31.8	35.0
+30d	breakdown os	32.1	32.0	32.9
+30d	breakdown device	32.5	31.7	34.1
+30d	PAGE LOAD (all requests in parallel)	125.3	96.1	150.5
+12mo	summary	462.1	446.4	485.9
+12mo	summary filtered country:US	379.1	175.2	391.5
+12mo	timeseries	1116.8	1107.0	1124.9
+12mo	breakdown source	469.6	462.0	490.6
+12mo	breakdown referrer	475.9	452.7	521.8
+12mo	breakdown utm_source	483.1	464.9	522.3
+12mo	breakdown utm_medium	475.6	463.3	500.8
+12mo	breakdown utm_campaign	480.0	456.2	514.2
+12mo	breakdown page	643.7	632.1	664.3
+12mo	breakdown entry_page	295.7	284.2	315.8
+12mo	breakdown exit_page	284.3	280.5	306.1
+12mo	breakdown country	513.4	467.2	688.0
+12mo	breakdown browser	494.2	456.7	647.7
+12mo	breakdown os	475.4	451.0	761.1
+12mo	breakdown device	479.5	455.2	521.3
+12mo	PAGE LOAD (all requests in parallel)	1748.6	1591.7	2032.2

@@ -1,0 +1,74 @@
+== events, last 1 day
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=18607.04..18860.09 rows=10122 width=24) (actual time=13.454..14.038 rows=2 loops=1)
+   Group Key: (date_trunc('day'::text, (ts AT TIME ZONE 'Europe/Berlin'::text)))
+   Buffers: shared hit=18 read=346
+   ->  Sort  (cost=18607.04..18632.35 rows=10122 width=16) (actual time=12.758..13.235 rows=13004 loops=1)
+         Sort Key: (date_trunc('day'::text, (ts AT TIME ZONE 'Europe/Berlin'::text))), visitor_id
+         Sort Method: quicksort  Memory: 791kB
+         Buffers: shared hit=18 read=346
+         ->  Index Scan using events_site_ts_idx on events  (cost=0.57..17933.67 rows=10122 width=16) (actual time=0.899..9.081 rows=13004 loops=1)
+               Index Cond: ((site_id = 'seedsite01'::text) AND (ts >= (now() - '1 day'::interval)) AND (ts < now()))
+               Filter: (name = 'pageview'::text)
+               Buffers: shared hit=12 read=346
+ Planning:
+   Buffers: shared hit=145
+ Planning Time: 0.394 ms
+ Execution Time: 14.106 ms
+(15 rows)
+
+== events, last 30 days
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=344885.11..402764.23 rows=416497 width=24) (actual time=157.788..233.564 rows=31 loops=1)
+   Group Key: (date_trunc('day'::text, (ts AT TIME ZONE 'Europe/Berlin'::text)))
+   Buffers: shared hit=375 read=10402, temp read=1308 written=1311
+   ->  Gather Merge  (cost=344885.11..393393.04 rows=416497 width=16) (actual time=156.480..208.826 rows=409744 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=375 read=10402, temp read=1308 written=1311
+         ->  Sort  (cost=343885.08..344318.93 rows=173540 width=16) (actual time=143.822..151.633 rows=136581 loops=3)
+               Sort Key: (date_trunc('day'::text, (ts AT TIME ZONE 'Europe/Berlin'::text))), visitor_id
+               Sort Method: external merge  Disk: 3680kB
+               Buffers: shared hit=375 read=10402, temp read=1308 written=1311
+               Worker 0:  Sort Method: external merge  Disk: 3376kB
+               Worker 1:  Sort Method: external merge  Disk: 3408kB
+               ->  Parallel Bitmap Heap Scan on events  (cost=13570.90..325814.84 rows=173540 width=16) (actual time=27.267..98.120 rows=136581 loops=3)
+                     Recheck Cond: ((site_id = 'seedsite01'::text) AND (ts >= (now() - '30 days'::interval)) AND (ts < now()))
+                     Filter: (name = 'pageview'::text)
+                     Heap Blocks: exact=3070
+                     Buffers: shared hit=345 read=10402
+                     ->  Bitmap Index Scan on events_site_ts_idx  (cost=0.00..13466.78 rows=416497 width=0) (actual time=32.197..32.197 rows=409744 loops=1)
+                           Index Cond: ((site_id = 'seedsite01'::text) AND (ts >= (now() - '30 days'::interval)) AND (ts < now()))
+                           Buffers: shared hit=67 read=1955
+ Planning:
+   Buffers: shared hit=145
+ Planning Time: 0.431 ms
+ JIT:
+   Functions: 27
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.198 ms (Deform 0.364 ms), Inlining 0.000 ms, Optimization 0.788 ms, Emission 14.611 ms, Total 16.597 ms
+ Execution Time: 254.751 ms
+(29 rows)
+
+== realtime
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=9943.23..9943.24 rows=1 width=8) (actual time=1.697..1.698 rows=1 loops=1)
+   Buffers: shared hit=8 read=167
+   ->  Sort  (cost=9943.22..9943.23 rows=1 width=8) (actual time=1.695..1.695 rows=0 loops=1)
+         Sort Key: visitor_id
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=8 read=167
+         ->  Index Scan using sessions_site_started_idx on sessions  (cost=0.44..9943.21 rows=1 width=8) (actual time=1.682..1.683 rows=0 loops=1)
+               Index Cond: ((site_id = 'seedsite01'::text) AND (started_at >= (now() - '24:00:00'::interval)))
+               Filter: (last_seen_at >= (now() - '00:05:00'::interval))
+               Rows Removed by Filter: 6317
+               Buffers: shared hit=5 read=167
+ Planning:
+   Buffers: shared hit=147 read=2
+ Planning Time: 0.429 ms
+ Execution Time: 1.725 ms
+(15 rows)
+

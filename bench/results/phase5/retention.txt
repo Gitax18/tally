@@ -1,0 +1,26 @@
+date: 2026-12-16T10:48:14Z  commit: 1a13f66
+events|9994125|1743937536|630390784|2374328320|237.6
+sessions|4809960|821215232|613425152|1434640384|298.3
+== retention alone
+alone run 1 {"days":1,"events":13870,"events_per_s":149163.37521422206,"ran":true,"seconds":0.092985292,"sessions":6590,"started":"2026-12-16T16:18:16.593208+05:30"}
+alone run 2 {"days":1,"events":13850,"events_per_s":210466.865198465,"ran":true,"seconds":0.065806083,"sessions":6589,"started":"2026-12-16T16:18:16.705592+05:30"}
+alone run 3 {"days":1,"events":13866,"events_per_s":217978.88456497903,"ran":true,"seconds":0.063611666,"sessions":6589,"started":"2026-12-16T16:18:16.790413+05:30"}
+alone run 1 {"days":30,"events":411137,"events_per_s":41965.90495563373,"ran":true,"seconds":9.796929208,"sessions":197672,"started":"2026-12-16T16:18:16.869373+05:30"}
+alone run 2 {"days":30,"events":410571,"events_per_s":112511.69070061787,"ran":true,"seconds":3.6491407909999998,"sessions":197672,"started":"2026-12-16T16:18:26.791398+05:30"}
+alone run 3 {"days":30,"events":410064,"events_per_s":97681.7427609771,"ran":true,"seconds":4.1979595,"sessions":197672,"started":"2026-12-16T16:18:30.580152+05:30"}
+== ingest at 400 req/s for 40 s: baseline, then with a 30-day retention delete starting at 10 s
+baseline 1
+400         400    16000       0    0.82    1.25    1.39     11.9      49        0     400     0.0   0.33   0.32   49.5
+with delete 1
+400         400    16000       0    0.73    1.18    1.33      7.2     663        0     400     0.0   0.29   0.37   50.2
+  delete {"days":30,"events":411702,"events_per_s":109222.77071109132,"ran":true,"seconds":3.769378833,"sessions":197672,"started":"2026-12-16T16:19:29.932959+05:30"}
+baseline 2
+400         400    16000       0    0.68    1.06    1.26      7.7      23        0     400     0.0   0.25   0.21   50.6
+with delete 2
+400         400    16000       0    0.63    1.00    1.27      4.3      75        0     400     0.0   0.23   0.36   51.7
+  delete {"days":30,"events":412196,"events_per_s":107125.35288933234,"ran":true,"seconds":3.847791292,"sessions":197672,"started":"2026-12-16T16:20:52.885275+05:30"}
+baseline 3
+400         400    16000       0    0.71    1.15    1.33      5.3      74        0     400     0.0   0.28   0.37   49.1
+with delete 3
+400         400    16000       0    0.70    1.22    1.34      3.6     429        0     400     0.0   0.27   0.47   49.0
+  delete {"days":30,"events":410760,"events_per_s":104242.92750508212,"ran":true,"seconds":3.940411209,"sessions":197672,"started":"2026-12-16T16:22:15.857745+05:30"}

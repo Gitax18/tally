@@ -1,0 +1,7 @@
+# Bulky or machine-specific raw output. The scripts regenerate it.
+results/**/*.log
+results/**/*.log.[0-9]
+results/**/*.out
+results/phase2/gotest.*.json
+results/phase6/lighthouse/
+__pycache__/

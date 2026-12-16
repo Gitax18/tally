@@ -1,0 +1,7 @@
+route	status	scripts	raw_bytes	gzip_bytes
+/	200	8	512856	154022
+/login	200	8	501767	150240
+/sites	200	7	467730	139398
+/sites/new	200	9	506690	152331
+/sites/[id]	200	10	1040722	308630
+/sites/[id]/settings	200	9	506690	152331

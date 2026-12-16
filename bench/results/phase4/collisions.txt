@@ -1,0 +1,8 @@
+== 2026-12-15T17:33:33Z
+    correctness_test.go:266: n=1000000 run=1: collisions=0 (0.4s, 2426444 hashes/s)
+    correctness_test.go:266: n=1000000 run=2: collisions=0 (0.4s, 2405707 hashes/s)
+    correctness_test.go:266: n=1000000 run=3: collisions=0 (0.4s, 2419803 hashes/s)
+    correctness_test.go:266: n=10000000 run=1: collisions=0 (5.5s, 1811085 hashes/s)
+--- PASS: TestCollisions (6.83s)
+PASS
+ok  	github.com/Gitax18/tally/bench/correctness	7.238s
