@@ -25,7 +25,9 @@ Vercel: Next.js dashboard  ◄── you, signed in with the admin password
 | Heroku dyno        | Basic. Eco is cheaper but sleeps after 30 idle minutes, so the first visit after a quiet spell waits for the dyno to wake | $7             |
 | Heroku Postgres    | Essential-0 (1 GB, about 2 million pageviews); move up when the storage meter says so                                     | $5             |
 
-That is about $12 a month for any number of sites, up to roughly a million pageviews a month.
+That is about $12 a month for any number of sites. The 1 GB database holds about 2 million pageviews,
+so at a million pageviews a month it fills in about two months: move to a bigger plan, or lower
+`RETENTION_MONTHS`, before then.
 Prices change; check Heroku's before you sign up.
 
 ## 1. Make the admin password hash
